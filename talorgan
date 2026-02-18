@@ -88,7 +88,7 @@ elif [[ $# -eq 1 && "$1" == "list-builds" ]]; then
 
 elif [[ $# -eq 2 && "$1" == "create-tree" ]]; then
 
-    node $PROGRAM_PATH/src/tree.js $2 $( realpath build/res/tree_nodes.json )
+    node $PROGRAM_PATH/src/tree.js $2 $( realpath build/res/tree_nodes.json ) && dot tree.dot -Tpng > tree.png
 
 else
 

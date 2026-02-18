@@ -8,7 +8,7 @@ import fs from "fs";
 import ArticleParser from "./ArticleParser";
 import { TREE_CONNECTORS } from "./constants";
 import { loadBuildConfiguration, packageBuild, readArticle, savePage } from "./file_io";
-import { BuildConfiguration, BuildData, BuildSheet, ClientTree, ClientTreeNode, ErrorNotice, InfoBox, InfoTag, Metadata, PageData, ProjectPackage, Reference, Tree, TreeNode } from "./interfaces";
+import { BuildConfiguration, BuildData, BuildSheet, ClientTree, ClientTreeNodeDict, ErrorNotice, InfoBox, InfoTag, Metadata, PageData, ProjectPackage, Reference, Tree, TreeNode } from "./interfaces";
 import { renderArticle, renderHomepage, renderSearchPage } from "./rendering";
 
 export function build(buildData: BuildData) {
@@ -31,7 +31,7 @@ function constructClientTree(tree: Tree): ClientTree {
 
     let clientTree = {
         ROOT_NODE: tree.ROOT_NODE,
-        nodes: new Object() as { [index: string]: ClientTreeNode }
+        nodes: new Object() as ClientTreeNodeDict
     };
 
     let IDs = Object.keys(tree.nodes);
@@ -78,6 +78,7 @@ function compileArticles(buildData: BuildData) {
         for (let filename of files) {
             if (shouldBeBuilt(filetype, filename, buildData)) {
                 updateBuildData(buildData, filetype, filename);
+                console.log(`${filetype} ${filename}`);
                 renderAndSaveArticle(filetype, filename, buildData)
             }
         }

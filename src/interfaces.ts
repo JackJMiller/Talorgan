@@ -10,8 +10,10 @@ export type Reference = any;
 
 export interface ClientTree {
     "ROOT_NODE": string,
-    "nodes": { [index: string]: ClientTreeNode }
+    "nodes": ClientTreeNodeDict
 }
+
+export type ClientTreeNodeDict = { [index: string]: ClientTreeNode };
 
 export interface ClientTreeNode {
     "id": string,
