@@ -25,10 +25,10 @@ export function validateInfoBox(infoBox: InfoBox, metadata: Metadata, buildData:
     let pageData = buildData.pageData[metadata.id];
 
     if (infoBox.entries["Mother"]) {
-        metadata["mother"] = extractVersatilePlaceholder(infoBox.entries["Mother"]);
+        metadata["mother"] = extractVersatilePlaceholder(infoBox.entries["Mother"], buildData);
     }
     if (infoBox.entries["Father"]) {
-        metadata["father"] = extractVersatilePlaceholder(infoBox.entries["Father"]);
+        metadata["father"] = extractVersatilePlaceholder(infoBox.entries["Father"], buildData);
     }
     if (infoBox.entries["Siblings"]) {
         pageData["siblings"] = evalArticleSelection(infoBox.entries["Siblings"], "Siblings", buildData);
@@ -39,8 +39,8 @@ export function validateInfoBox(infoBox: InfoBox, metadata: Metadata, buildData:
 
 }
 
-export function extractVersatilePlaceholder(value: string): string {
-    return (isLink(value)) ? parseLink(value).target : value;
+export function extractVersatilePlaceholder(value: string, buildData: BuildData): string {
+    return (isLink(value)) ? parseLink(value, buildData).target : value;
 }
 
 // print any errors contained in a reference definition

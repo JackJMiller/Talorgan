@@ -78,7 +78,6 @@ function compileArticles(buildData: BuildData) {
         for (let filename of files) {
             if (shouldBeBuilt(filetype, filename, buildData)) {
                 updateBuildData(buildData, filetype, filename);
-                console.log(`${filetype} ${filename}`);
                 renderAndSaveArticle(filetype, filename, buildData)
             }
         }
@@ -140,7 +139,7 @@ export function evalArticleSelection(expression: string[], fieldName: string, bu
     }
     let output = [];
     for (let sibling of expression) {
-        if (isLink(sibling)) output.push(parseLink(sibling).target);
+        if (isLink(sibling)) output.push(parseLink(sibling, buildData).target);
         else output.push(sibling);
     }
     return output;
@@ -227,10 +226,12 @@ export function recordRefListing(element: any, buildData: BuildData) {
     buildData.inDocumentRefListings[element["id"]] = element;
 }
 
-// TODO: error check
-export function parseLink(unparsed: string) {
+export function parseLink(unparsed: string, buildData: BuildData) {
     let link = unparsed.replace(/\[\[/g, "").replace(/\]\]/g, "");
     let split = link.split("|");
+    if (split.length !== 2) {
+        throwError(`Cannot parse link ${unparsed}.`, buildData.location);
+    }
     return { placeholder: split[0], target: split[1] };
 }
 

@@ -225,7 +225,7 @@ function substituteLinksAndCitations(text: string, buildData: BuildData): string
 }
 
 function renderUnparsedLink(unparsed: string, buildData: BuildData): string {
-    let { placeholder, target } = parseLink(unparsed);
+    let { placeholder, target } = parseLink(unparsed, buildData);
     if (buildData.configuration.members.includes(target)) {
         return renderLink(placeholder, target);
     }
