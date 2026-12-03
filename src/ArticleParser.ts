@@ -38,80 +38,110 @@ class ArticleParser {
         // iterate through the markup file to parse it
         for (let i = 0; i < raw.length; i++) {
             let c = raw[i];
-            if (c === "\n") {
-                this.handleNewLine();
-            }
-            else if (this.q[0] === "sol") {
-                // hash symbol at the start of a line denotes a heading
-                if (c === "#") {
-                    this.q = ["h", 1];
-                }
-                // curly brackets contain elements
-                // TODO: respond to break characters e.g. backslash
-                else if (c === "{") {
-                    this.q = ["obj", 1]
-                    this.v = this.v + c;
-                }
-                else if (c === ">") {
-                    this.q = [">"];
-                }
-                else {
-                    this.q = ["text"];
-                    this.v = this.v + c;
-                }
-            }
-            else if (this.q[0] === "obj") {
-                if (c === "{") {
-                    this.q[1] = this.q[1] + 1;
-                    this.v = this.v + c;
-                }
-                else if (c === "}") {
-                    this.q[1] = this.q[1] - 1;
-                    this.v = this.v + c;
-                    if (this.q[1] === 0) {
-                        const obj = JSON.parse(this.v);
-                        if (obj["type"] === "info") {
-                            this.metadata["info"] = obj as InfoTag;
-                            validateInfoTag(this.metadata["info"], this.metadata, this.buildData);
-                        }
-                        else {
-                            this.parsed.push(obj as InlineElement);
-                        }
-                        this.q = ["text"];
-                        this.v = "";
-                    }
-                }
-                else {
-                    this.v = this.v + c;
-                }
-            }
-            else if (this.q[0] === "text") {
-                if (c == "{") {
-                    this.parsed.push(createInlineElement(this.q, this.v, this.metadata, this.buildData));
-                    this.q = ["obj", 1];
-                    this.v = c;
-                }
-                else {
-                    this.v = this.v + c;
-                }
-            }
-            else if (this.q[0] === ">") {
-                this.v = this.v + c;
-            }
-            else if (this.q[0] === "h") {
-                if (c === "#") {
-                    this.q[1] = this.q[1] + 1;
-                }
-                else if (c !== " " || this.v !== "") {
-                    this.v = this.v + c;
-                }
-            }
+            this.handleCharacter(c);
         }
 
         if (this.v !== "") {
             this.parsed.push(createInlineElement(this.q, this.v, this.metadata, this.buildData));
         }
 
+    }
+
+    private handleCharacter(c: string): void {
+
+        if (c === "\n") {
+            this.handleNewLine();
+            return;
+        }
+
+        switch (this.q[0]) {
+            case "sol":
+                this.whenStartOfLine(c);
+                break;
+            case "obj":
+                this.whenObject(c);
+                break;
+            case "text":
+                this.whenText(c);
+                break;
+            case ">":
+                this.whenQuotation(c);
+                break;
+            case "h":
+                this.whenHeading(c);
+                break;
+        }
+
+    }
+
+    private whenStartOfLine(c: string): void {
+        // hash symbol at the start of a line denotes a heading
+        if (c === "#") {
+            this.q = ["h", 1];
+        }
+        // curly brackets contain elements
+        // TODO: respond to break characters e.g. backslash
+        else if (c === "{") {
+            this.q = ["obj", 1]
+            this.v = this.v + c;
+        }
+        else if (c === ">") {
+            this.q = [">"];
+        }
+        else {
+            this.q = ["text"];
+            this.v = this.v + c;
+        }
+    }
+
+    private whenObject(c: string): void {
+        if (c === "{") {
+            this.q[1] = this.q[1] + 1;
+            this.v = this.v + c;
+        }
+        else if (c === "}") {
+            this.q[1] = this.q[1] - 1;
+            this.v = this.v + c;
+            if (this.q[1] === 0) {
+                const obj = JSON.parse(this.v);
+                if (obj["type"] === "info") {
+                    this.metadata["info"] = obj as InfoTag;
+                    validateInfoTag(this.metadata["info"], this.metadata, this.buildData);
+                }
+                else {
+                    this.parsed.push(obj as InlineElement);
+                }
+                this.q = ["text"];
+                this.v = "";
+            }
+        }
+        else {
+            this.v = this.v + c;
+        }
+    }
+
+    private whenText(c: string): void {
+        if (c == "{") {
+            this.parsed.push(createInlineElement(this.q, this.v, this.metadata, this.buildData));
+            this.q = ["obj", 1];
+            this.v = c;
+        }
+        else {
+            this.v = this.v + c;
+        }
+    }
+
+    private whenQuotation(c: string): void {
+        this.v = this.v + c;
+    }
+
+    private whenHeading(c: string): void {
+        if (c === "#") {
+            this.q[1] = this.q[1] + 1;
+        }
+        else if (c !== " " || this.v !== "") {
+            this.v = this.v + c;
+        }
     }
 
     private handleNewLine(): void {
