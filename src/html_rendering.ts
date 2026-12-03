@@ -234,7 +234,7 @@ function renderUnparsedLink(unparsed: string, buildData: BuildData): string {
     }
     else {
         throwWarning(`Cannot link to non-existing article '${target}'.`, buildData.location)
-        return "";
+        return placeholder;
     }
 }
 
