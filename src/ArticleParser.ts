@@ -14,7 +14,7 @@ class ArticleParser {
     // - ["sol"] denotes the start of a line
     // - ["h", 1] denotes <h1>; ["h", 2] denotes <h2>; etc.
     // - ["text"] denotes plaintext; <p> in the case of HTML output
-    // - ["{", 1] denotes an object; ["{", 2] denotes an object within an object; etc.
+    // - ["obj", 1] denotes an object; ["{", 2] denotes an object within an object; etc.
     // - [">"] denotes a quotation
     private q: any[] = ["sol"];
 
