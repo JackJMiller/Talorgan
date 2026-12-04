@@ -9,3 +9,5 @@ export const MONTHS = ["", "January", "February", "March", "April", "May", "June
 export const MONTHS_SHORTENED = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 export const STANDARD_RECORD_TYPES = ["baptism", "birth-certificate", "burial", "death-certificate"]
+
+export const INVISIBLE_INFOBOX_ENTRIES = ["type", "image", "image-caption"];

@@ -4,6 +4,7 @@
 **  Licensed under version 3 of the GNU General Public License
 */
 
+import { INVISIBLE_INFOBOX_ENTRIES } from "./constants";
 import { capitaliseFirstLetter, markImage, parseLink, throwError, throwWarning } from "./functions";
 import { StandardRefListing, TestimonialRefListing, CensusRefListing, MarriageCertificateRefListing, ValuationRollRefListing, LazyRefListing, BookRefListing, JournalRefListing, NewspaperRefListing, WebsiteRefListing, ElectoralRegisterRefListing } from "./ref_listing_interfaces";
 import { htmlString, isSplitFormat, renderDate, renderElement, renderRefListing, renderQuickRefListing } from "./rendering";
@@ -111,36 +112,38 @@ function renderInfoBox(infobox: InfoBox, metadata: Metadata, buildData: BuildDat
             ${infobox.image ? `<img src="../media/${infobox.image}"/>` : ""}
             ${infobox["image-caption"] ? `<p class="caption">${infobox["image-caption"]}</p>` : ""}
             <div class="grid">
-                ${renderInfoBoxEntries(infobox.entries, metadata, buildData)}
+                ${renderInfoBoxEntries(infobox, metadata, buildData)}
             </div>
         </div>`
     );
 
 }
 
-function renderInfoBoxEntries(entries: { [index: string]: string | string[] }, metadata: Metadata, buildData: BuildData): string {
+function renderInfoBoxEntries(infobox: InfoBox, metadata: Metadata, buildData: BuildData): string {
     let output = "";
-    let keys = Object.keys(entries);
+    let keys = Object.keys(infobox);
     if (metadata["born"]) {
         if (keys.includes("Born")) {
-            entries["Born"] = [renderDate(metadata["born"]), entries["Born"] as string];
+            infobox["Born"] = [renderDate(metadata["born"]), infobox["Born"] as string];
         }
         else {
-            entries["Born"] = [renderDate(metadata["born"])];
+            infobox["Born"] = [renderDate(metadata["born"])];
         }
     }
     if (metadata["died"] && metadata["died"] !== "present") {
         if (keys.includes("Died")) {
-            entries["Died"] = [renderDate(metadata["died"]), entries["Died"] as string];
+            infobox["Died"] = [renderDate(metadata["died"]), infobox["Died"] as string];
         }
         else {
-            entries["Died"] = [renderDate(metadata["died"])];
+            infobox["Died"] = [renderDate(metadata["died"])];
         }
     }
     keys.forEach((key: string) => {
-        let value = entries[key];
-        if (value.length > 0) {
-            output = output + `<h5>${key}</h5>${renderBoxValue(key, value, metadata, buildData)}\n`
+        if (!INVISIBLE_INFOBOX_ENTRIES.includes(key)) {
+            let value = infobox[key as keyof InfoBox];
+            if (value.length > 0) {
+                output = output + `<h5>${key}</h5>${renderBoxValue(key, value, metadata, buildData)}\n`
+            }
         }
     });
     return output;

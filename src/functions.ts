@@ -120,7 +120,7 @@ function renderAndSaveArticle(filetype: string, filename: string, buildData: Bui
     const source = articleParser.parsed;
     const rendered = renderArticle(source, metadata, buildData);
     completePageData(filetype, filename, metadata, buildData.pageData[filename]);
-    buildData.tree.nodes[filename] = createTreeNode(metadata.infobox.entries);
+    buildData.tree.nodes[filename] = createTreeNode(metadata.infobox);
     savePage(`${filetype}/${filename}.html`, rendered);
 }
 
@@ -150,7 +150,12 @@ function createEmptyInfoBox(): InfoBox {
         "type": "infobox",
         "image": "silhouette.png",
         "image-caption": "",
-        "entries": {}
+        "Born": "",
+        "Mother": "",
+        "Father": "",
+        "Children": [],
+        "Siblings": [],
+        "Died": ""
     }
 }
 
@@ -294,13 +299,13 @@ export function shouldBeBuilt(filetype: string, filename: string, buildData: Bui
     else return false;
 }
 
-export function createTreeNode(nodeConnections: any): TreeNode {
+export function createTreeNode(infobox: InfoBox): TreeNode {
     // TODO: make this nicer
     const connections: any = {};
-    const keys = Object.keys(nodeConnections);
+    const keys = Object.keys(infobox);
     for (let key of keys) {
-        if (TREE_CONNECTORS.includes(key) && isLink(nodeConnections[key])) {
-            connections[key] = getLinkTarget(nodeConnections[key]);
+        if (TREE_CONNECTORS.includes(key) && isLink(infobox[key as keyof InfoBox] as string)) {
+            connections[key] = getLinkTarget(infobox[key as keyof InfoBox] as string);
         }
     }
     return { connections };
