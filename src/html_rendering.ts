@@ -144,14 +144,14 @@ function renderInfoBoxEntries(infobox: InfoBox, metadata: Metadata, buildData: B
         if (keys.includes(key) && !INVISIBLE_INFOBOX_ENTRIES.includes(key)) {
             let value = infobox[key as keyof InfoBox];
             if (value && value.length > 0) {
-                output = output + `<h5>${PERSON_KEYS[key as keyof typeof PERSON_KEYS]}</h5>${renderBoxValue(key, value, metadata, buildData)}\n`
+                output = output + `<h5>${PERSON_KEYS[key as keyof typeof PERSON_KEYS]}</h5>${renderBoxValue(value, metadata, buildData)}\n`
             }
         }
     });
     return output;
 }
 
-function renderBoxValue(key: string, value: string | string[], metadata: Metadata, buildData: BuildData): string {
+function renderBoxValue(value: string | string[], metadata: Metadata, buildData: BuildData): string {
     if (value.constructor.name === "Array") {
         return htmlString(`
             <div>
