@@ -14,8 +14,8 @@ function cullNodesAllInOne(allNodes: ClientTreeNodeDict): ClientTreeNodeDict {
         let node = allNodes[id];
         output[id] = node;
         branches.splice(0, 1);
-        if (node.connections["Father"]) branches.push(node.connections["Father"]);
-        if (node.connections["Mother"]) branches.push(node.connections["Mother"]);
+        if (node.connections["father"]) branches.push(node.connections["father"]);
+        if (node.connections["mother"]) branches.push(node.connections["mother"]);
     }
     return output;
 }

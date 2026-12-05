@@ -11,3 +11,12 @@ export const MONTHS_SHORTENED = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "
 export const STANDARD_RECORD_TYPES = ["baptism", "birth-certificate", "burial", "death-certificate"]
 
 export const INVISIBLE_INFOBOX_ENTRIES = ["type", "image", "image-caption"];
+
+export const PERSON_KEYS = {
+    "born": "Born",
+    "mother": "Mother",
+    "father": "Father",
+    "children": "Children",
+    "siblings": "Siblings",
+    "died": "Died"
+}

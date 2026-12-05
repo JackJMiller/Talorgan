@@ -24,17 +24,17 @@ export function validateInfoBox(infoBox: InfoBox, metadata: Metadata, buildData:
 
     let pageData = buildData.pageData[metadata.id];
 
-    if (infoBox["Mother"]) {
-        metadata["mother"] = extractVersatilePlaceholder(infoBox["Mother"], buildData);
+    if (infoBox["mother"]) {
+        metadata["mother"] = extractVersatilePlaceholder(infoBox["mother"], buildData);
     }
-    if (infoBox["Father"]) {
-        metadata["father"] = extractVersatilePlaceholder(infoBox["Father"], buildData);
+    if (infoBox["father"]) {
+        metadata["father"] = extractVersatilePlaceholder(infoBox["father"], buildData);
     }
-    if (infoBox["Siblings"]) {
-        pageData["siblings"] = evalArticleSelection(infoBox["Siblings"], "Siblings", buildData);
+    if (infoBox["siblings"]) {
+        pageData["siblings"] = evalArticleSelection(infoBox["siblings"], "Siblings", buildData);
     }
-    if (infoBox["Children"]) {
-        pageData["children"] = evalArticleSelection(infoBox["Children"], "Children", buildData);
+    if (infoBox["children"]) {
+        pageData["children"] = evalArticleSelection(infoBox["children"], "Children", buildData);
     }
 
 }

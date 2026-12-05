@@ -76,6 +76,7 @@ function compileArticles(buildData: BuildData) {
     for (let filetype of ["wiki", "sheet"]) {
         let files = fs.readdirSync(`./data/${filetype}_source/`);
         for (let filename of files) {
+            console.log(filename);
             if (shouldBeBuilt(filetype, filename, buildData)) {
                 updateBuildData(buildData, filetype, filename);
                 renderAndSaveArticle(filetype, filename, buildData)
@@ -150,12 +151,14 @@ function createEmptyInfoBox(): InfoBox {
         "type": "infobox",
         "image": "silhouette.png",
         "image-caption": "",
-        "Born": "",
-        "Mother": "",
-        "Father": "",
-        "Children": [],
-        "Siblings": [],
-        "Died": ""
+        "born": [],
+        "birth_place": "",
+        "mother": "",
+        "father": "",
+        "children": [],
+        "siblings": [],
+        "died": [],
+        "death_place": ""
     }
 }
 

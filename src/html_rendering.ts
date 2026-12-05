@@ -4,7 +4,7 @@
 **  Licensed under version 3 of the GNU General Public License
 */
 
-import { INVISIBLE_INFOBOX_ENTRIES } from "./constants";
+import { INVISIBLE_INFOBOX_ENTRIES, PERSON_KEYS } from "./constants";
 import { capitaliseFirstLetter, markImage, parseLink, throwError, throwWarning } from "./functions";
 import { StandardRefListing, TestimonialRefListing, CensusRefListing, MarriageCertificateRefListing, ValuationRollRefListing, LazyRefListing, BookRefListing, JournalRefListing, NewspaperRefListing, WebsiteRefListing, ElectoralRegisterRefListing } from "./ref_listing_interfaces";
 import { htmlString, isSplitFormat, renderDate, renderElement, renderRefListing, renderQuickRefListing } from "./rendering";
@@ -123,26 +123,28 @@ function renderInfoBoxEntries(infobox: InfoBox, metadata: Metadata, buildData: B
     let output = "";
     let keys = Object.keys(infobox);
     if (metadata["born"]) {
-        if (keys.includes("Born")) {
-            infobox["Born"] = [renderDate(metadata["born"]), infobox["Born"] as string];
+        if (keys.includes("birth_place")) {
+            console.log("YUP");
+            infobox["born"] = [renderDate(metadata["born"]), infobox["birth_place"] as string];
         }
         else {
-            infobox["Born"] = [renderDate(metadata["born"])];
+            infobox["born"] = [renderDate(metadata["born"])];
         }
     }
     if (metadata["died"] && metadata["died"] !== "present") {
-        if (keys.includes("Died")) {
-            infobox["Died"] = [renderDate(metadata["died"]), infobox["Died"] as string];
+        if (keys.includes("death_place")) {
+            infobox["died"] = [renderDate(metadata["died"]), infobox["death_place"] as string];
         }
         else {
-            infobox["Died"] = [renderDate(metadata["died"])];
+            infobox["died"] = [renderDate(metadata["died"])];
         }
     }
-    keys.forEach((key: string) => {
-        if (!INVISIBLE_INFOBOX_ENTRIES.includes(key)) {
+    keys = Object.keys(infobox);
+    Object.keys(PERSON_KEYS).forEach((key: string) => {
+        if (keys.includes(key) && !INVISIBLE_INFOBOX_ENTRIES.includes(key)) {
             let value = infobox[key as keyof InfoBox];
-            if (value.length > 0) {
-                output = output + `<h5>${key}</h5>${renderBoxValue(key, value, metadata, buildData)}\n`
+            if (value && value.length > 0) {
+                output = output + `<h5>${PERSON_KEYS[key as keyof typeof PERSON_KEYS]}</h5>${renderBoxValue(key, value, metadata, buildData)}\n`
             }
         }
     });

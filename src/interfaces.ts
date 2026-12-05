@@ -29,12 +29,14 @@ export interface InfoBox {
     "type": string,
     "image": string,
     "image-caption": string,
-    "Born": string | string[],
-    "Mother": string
-    "Father": string,
-    "Children": string[],
-    "Siblings": string[],
-    "Died": string | string[]
+    "born": string[],
+    "birth_place": string | string[],
+    "mother": string
+    "father": string,
+    "children": string[],
+    "siblings": string[],
+    "died": string[],
+    "death_place": string | string[]
 }
 
 export interface ImageDefinition {
