@@ -8,6 +8,10 @@ import { RefListing } from "./ref_listing_interfaces";
 
 export type Reference = any;
 
+export interface AST {
+    "tree": InlineElement[]
+}
+
 export interface ClientTree {
     "ROOT_NODE": string,
     "nodes": ClientTreeNodeDict

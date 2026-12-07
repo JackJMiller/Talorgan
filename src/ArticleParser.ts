@@ -1,3 +1,5 @@
+import fs from "fs";
+
 import { createInlineElement } from "./file_io";
 import { BuildData, InfoTag, InlineElement, Metadata } from "./interfaces";
 import { validateInfoTag } from "./validation";
@@ -27,10 +29,11 @@ class ArticleParser {
     // array containing the elements extracted from the markup
     public parsed: InlineElement[] = new Array();
 
-    constructor(raw: string, metadata: Metadata, buildData: BuildData) {
+    constructor(raw: string, metadata: Metadata, buildData: BuildData, target: string) {
         this.metadata = metadata;
         this.buildData = buildData;
         this.parseRawArticle(raw, this.metadata, this.buildData);
+        fs.writeFileSync(target, JSON.stringify({ "tree": this.parsed }));
     }
 
     private parseRawArticle(raw: string, metadata: Metadata, buildData: BuildData): void {

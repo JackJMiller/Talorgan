@@ -8,6 +8,10 @@ import fs from "fs";
 import { regexMatchArticles, throwError } from "./functions";
 import { BuildConfiguration, BuildData, InlineElement, Metadata } from "./interfaces";
 
+export function readJson<T>(filepath: string): T {
+    return JSON.parse(fs.readFileSync(filepath).toString());
+}
+
 export function loadBuildConfiguration(projectDirectory: string, buildName: string): BuildConfiguration {
 
     // check that build actually exists

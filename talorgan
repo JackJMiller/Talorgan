@@ -36,7 +36,7 @@ if [[ $# -eq 2 && "$1" == "init" ]]; then
 elif [[ $# -eq 2 && "$1" == "build" ]]; then
 
     rm -rf build/
-    mkdir -p build/media build/res build/sheet build/sources build/wiki
+    mkdir -p build/ast build/media build/res build/sheet build/sources build/wiki
     cp $PROGRAM_PATH/resources/res/* $PROGRAM_PATH/src/client/*.js build/res/
     node $PROGRAM_PATH/main.js $( pwd ) $@
 

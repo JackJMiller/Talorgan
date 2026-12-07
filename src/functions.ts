@@ -7,8 +7,8 @@
 import fs from "fs";
 import ArticleParser from "./ArticleParser";
 import { TREE_CONNECTORS } from "./constants";
-import { loadBuildConfiguration, packageBuild, readArticle, savePage } from "./file_io";
-import { BuildConfiguration, BuildData, BuildSheet, ClientTree, ClientTreeNodeDict, ErrorNotice, InfoBox, InfoTag, Metadata, PageData, ProjectPackage, Reference, Tree, TreeNode } from "./interfaces";
+import { loadBuildConfiguration, packageBuild, readArticle, readJson, savePage } from "./file_io";
+import { AST, BuildConfiguration, BuildData, BuildSheet, ClientTree, ClientTreeNodeDict, ErrorNotice, InfoBox, InfoTag, Metadata, PageData, ProjectPackage, Reference, Tree, TreeNode } from "./interfaces";
 import { renderArticle, renderHomepage, renderSearchPage } from "./rendering";
 
 export function build(buildData: BuildData) {
@@ -117,8 +117,9 @@ function renderAndSaveArticle(filetype: string, filename: string, buildData: Bui
     const c = readArticle(buildData);
     const metadata = initialiseMetadata(filename, filetype);
     buildData.pageData[filename] = initialisePageData(filename);
-    let articleParser = new ArticleParser(c, metadata, buildData);
-    const source = articleParser.parsed;
+    let syntaxTreeFilepath = `build/ast/${filename}.json`;
+    new ArticleParser(c, metadata, buildData, syntaxTreeFilepath);
+    const source = readJson<AST>(syntaxTreeFilepath).tree;
     const rendered = renderArticle(source, metadata, buildData);
     completePageData(filetype, filename, metadata, buildData.pageData[filename]);
     buildData.tree.nodes[filename] = createTreeNode(metadata.infobox);
