@@ -124,7 +124,6 @@ function renderInfoBoxEntries(infobox: InfoBox, metadata: Metadata, buildData: B
     let keys = Object.keys(infobox);
     if (metadata["born"]) {
         if (keys.includes("birth_place")) {
-            console.log("YUP");
             infobox["born"] = [renderDate(metadata["born"]), infobox["birth_place"] as string];
         }
         else {

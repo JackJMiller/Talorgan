@@ -76,7 +76,6 @@ function compileArticles(buildData: BuildData) {
     for (let filetype of ["wiki", "sheet"]) {
         let files = fs.readdirSync(`./data/${filetype}_source/`);
         for (let filename of files) {
-            console.log(filename);
             if (shouldBeBuilt(filetype, filename, buildData)) {
                 updateBuildData(buildData, filetype, filename);
                 renderAndSaveArticle(filetype, filename, buildData)

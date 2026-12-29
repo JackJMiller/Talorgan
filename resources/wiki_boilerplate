@@ -12,21 +12,17 @@
     "type": "infobox",
     "image": "silhouette.png",
     "image-caption": "",
-    "entries": {
-        "Born": "",
-        "Mother": "",
-        "Father": "",
-        "Siblings": [
-        ],
-        "Spouse": "",
-        "Children": [
-        ],
-        "Died": ""
-    }
+    "birth_place": "",
+    "mother": "",
+    "father": "",
+    "siblings": [
+    ],
+    "spouse": "",
+    "children": [
+    ],
+    "death_place": ""
 }
 
 <b>BLANK</b> was a person.
 
 # References
-
-No references yet.

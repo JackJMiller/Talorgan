@@ -16,6 +16,8 @@ export const PERSON_KEYS = {
     "born": "Born",
     "mother": "Mother",
     "father": "Father",
+    "spouse": "Spouse",
+    "spouses": "Spouses",
     "children": "Children",
     "siblings": "Siblings",
     "died": "Died"
